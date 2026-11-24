@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>School Mentorship Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f5fa;--sf:#fff;--ink:#16213e;--mut:#59647f;--ln:#dbe0ec;--nav:#16213e;--navt:#c9d2ee;--acc:#f2b90f;--pri:#1d3a8a;--onp:#fff;--ok:#0b6b50;--okb:#dcf3ea;--bad:#a8231b;--badb:#fbe4e2;--wn:#7a4f00;--wnb:#fdf0cf;--hf:'Bricolage Grotesque',system-ui,sans-serif;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d1322;--sf:#161e34;--ink:#eaeefb;--mut:#9ba7c7;--ln:#28324f;--nav:#0a0f1c;--pri:#86a0ff;--onp:#0d1322;--ok:#6fe0b8;--okb:#0f3a2e;--bad:#ff9d96;--badb:#40181a;--wn:#f6cf6a;--wnb:#3a2d0a;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0d1322;--sf:#161e34;--ink:#eaeefb;--mut:#9ba7c7;--ln:#28324f;--nav:#0a0f1c;--pri:#86a0ff;--onp:#0d1322;--ok:#6fe0b8;--okb:#0f3a2e;--bad:#ff9d96;--badb:#40181a;--wn:#f6cf6a;--wnb:#3a2d0a;color-scheme:dark}
+*{box-sizing:border-box}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:400 16px/1.5 'Public Sans',system-ui,sans-serif}
+h1,h2,h3{font-family:var(--hf);line-height:1.15;margin:0}
+h1{font-size:1.9rem;margin-bottom:.25rem}h2{font-size:1.15rem;margin:1.6rem 0 .6rem}h3{font-size:1.05rem}
+.sub{color:var(--mut);margin:0 0 1.2rem;max-width:62ch}
+a,button,input,select,textarea{font:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.shell{display:grid;grid-template-columns:230px 1fr;min-height:100%}
+aside{background:var(--nav);color:var(--navt);padding:1.2rem .8rem;display:flex;flex-direction:column;gap:.2rem;position:sticky;top:0;height:100vh;height:100dvh}
+aside .brand{font:700 1.15rem var(--hf);color:#fff;padding:.2rem .7rem 1rem}
+aside .who{margin-top:auto;padding:.7rem;font-size:.85rem;border-top:1px solid #ffffff22}
+aside .who b{display:block;color:#fff}
+.nb{background:none;border:0;color:inherit;text-align:left;padding:.6rem .7rem;border-radius:8px;cursor:pointer;border-left:4px solid transparent}
+.nb:hover{background:#ffffff12}.nb[aria-current=page]{background:#ffffff1c;color:#fff;border-left-color:var(--acc);font-weight:600}
+main{padding:1.8rem clamp(1rem,4vw,2.6rem) 3rem;max-width:980px;width:100%}
+.row{background:var(--sf);border:1px solid var(--ln);border-left:5px solid var(--pri);border-radius:10px;padding:1rem 1.1rem;margin-bottom:.7rem;display:flex;gap:1rem;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
+.row p{margin:.25rem 0;color:var(--mut)}
+.grow{flex:1 1 280px;min-width:0}
+.chip{display:inline-block;font-size:.8rem;border:1px solid var(--ln);border-radius:99px;padding:.05rem .6rem;margin:.2rem .3rem .2rem 0;color:var(--mut)}
+.b{display:inline-block;font-size:.8rem;font-weight:600;border-radius:6px;padding:.1rem .55rem}
+.Accepted,.Completed,.Confirmed,.Present{background:var(--okb);color:var(--ok)}
+.Declined,.Cancelled,.Absent{background:var(--badb);color:var(--bad)}
+.Pending,.Waitlisted,.Late{background:var(--wnb);color:var(--wn)}
+.btn{background:var(--pri);color:var(--onp);border:0;border-radius:8px;padding:.5rem 1rem;font-weight:600;cursor:pointer}
+.btn.alt{background:none;color:var(--pri);border:1.5px solid var(--pri)}
+.btn.neg{background:none;color:var(--bad);border:1.5px solid var(--bad)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.acts{display:flex;gap:.5rem;flex-wrap:wrap}
+.in{width:100%;background:var(--sf);color:var(--ink);border:1.5px solid var(--ln);border-radius:8px;padding:.55rem .7rem}
+label{display:block;font-weight:600;font-size:.9rem;margin:.8rem 0 .25rem}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.8rem}
+.tile{background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:1rem}
+.tile b{font:700 2rem var(--hf);display:block}.tile span{color:var(--mut);font-size:.9rem}
+.bar{height:8px;background:var(--ln);border-radius:9px;overflow:hidden;margin-top:.4rem}.bar i{display:block;height:100%;background:var(--acc)}
+.empty{border:2px dashed var(--ln);border-radius:10px;padding:1.4rem;color:var(--mut)}
+.slot{display:inline-block;margin:.25rem .4rem .25rem 0}
+.note{background:var(--wnb);color:var(--wn);border-radius:8px;padding:.5rem .8rem;font-size:.9rem;margin-top:.5rem}
+dialog{border:0;border-radius:12px;padding:1.4rem;width:min(480px,92vw);background:var(--sf);color:var(--ink)}
+dialog::backdrop{background:#0008}
+#toast{position:fixed;left:50%;bottom:calc(5rem + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ok);color:#fff;padding:.7rem 1.1rem;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;z-index:9}
+#toast.show{opacity:1}#toast.bad{background:var(--bad)}
+.login{min-height:100vh;display:grid;place-items:center;padding:1.5rem}
+.login>div{max-width:440px;width:100%}
+.login h1{font-size:2.4rem;margin-bottom:.6rem}
+.login .btn{width:100%;padding:.8rem;margin-bottom:.5rem}
+.audit{font-size:.92rem}.audit .row{border-left-color:var(--mut);padding:.6rem 1rem;margin-bottom:.4rem}
+@media(max-width:760px){
+.shell{grid-template-columns:1fr}
+aside{position:fixed;inset:auto 0 0 0;height:auto;flex-direction:row;padding:.3rem .3rem calc(.3rem + env(safe-area-inset-bottom,0px));z-index:5;overflow-x:auto;gap:0}
+aside .brand,aside .who{display:none}
+.nb{flex:1 0 auto;text-align:center;font-size:.8rem;padding:.55rem .6rem;border-left:0;border-top:3px solid transparent}
+.nb[aria-current=page]{border-left:0;border-top-color:var(--acc)}
+main{padding-bottom:6rem}
+.mob{display:flex!important}}
+.mob{display:none;justify-content:space-between;align-items:center;margin-bottom:1rem;font-family:var(--hf);font-weight:700}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.login .btn{margin-top:.2rem}</style></head>
+<body><div id="app"></div><dialog id="dlg"></dialog><div id="toast" role="status" aria-live="polite"></div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const API='../backend/';let U=null,view='',MM=[];
+async function api(f,b){const r=await fetch(API+f,b!==undefined?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}:{});let d={};try{d=await r.json()}catch(e){}if(!r.ok)throw new Error(d.error||'Something went wrong.');return d}
+const fmt=s=>new Date(String(s).replace(' ','T')).toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit',hour12:true});
+const B=s=>`<span class="b ${s}">${s}</span>`,val=id=>$('#'+id).value;
+function toast(m,bad){const t=$('#toast');t.textContent=m;t.className='show'+(bad?' bad':'');clearTimeout(toast.k);toast.k=setTimeout(()=>t.className='',3600)}
+const modal=h=>{$('#dlg').innerHTML=h;$('#dlg').showModal()},shut=()=>$('#dlg').close();
+async function run(f,b,msg,after){try{await api(f,b);toast(msg);after?after():refresh()}catch(e){toast(e.message,1)}}
+const NAV={student:[['mentors','Find a mentor'],['mine','Applications'],['sessions','Sessions'],['history','History'],['profile','Profile']],teacher:[['apps','Applications'],['slots','Availability'],['sessions','Sessions'],['profile','Profile']],admin:[['overview','Overview'],['reassign','Reassign'],['audit','Audit log']]};
+function loginPage(){U=null;$('#app').innerHTML=`<main class="login"><div><h1>School Mentorship Portal</h1><p class="sub">Sign in to apply for a mentor, book sessions and track your progress.</p><label for="em">Email</label><input id="em" class="in" type="email" autocomplete="username"><label for="pw">Password</label><input id="pw" class="in" type="password" autocomplete="current-password"><br><br><button class="btn" onclick="doLogin()">Sign in</button><p class="sub" style="margin-top:1rem">Demo account: wanjiru@school.test, password: password123</p></div></main>`;$('#pw').addEventListener('keydown',e=>e.key=='Enter'&&doLogin())}
+async function doLogin(){try{enter(await api('login.php',{email:val('em').trim(),password:val('pw')}))}catch(e){toast(e.message,1)}}
+async function signOut(){try{await api('logout.php',{})}catch(e){}loginPage()}
+function enter(u){U=u;view=NAV[u.role][0][0];draw()}
+function go(v){view=v;draw();scrollTo(0,0)}
+function draw(){$('#app').innerHTML=`<div class="shell"><aside aria-label="Main"><div class="brand">Mentorship Portal</div>${NAV[U.role].map(([k,l])=>`<button class="nb" ${k==view?'aria-current="page"':''} onclick="go('${k}')">${l}</button>`).join('')}<div class="who"><b>${esc(U.name)}</b>${U.role}<br><button class="nb" style="padding-left:0" onclick="signOut()">Sign out</button></div></aside><main><div class="mob"><span>${esc(U.name)}</span><button class="btn alt" onclick="signOut()">Sign out</button></div><div id="view"></div></main></div>`;refresh()}
+async function refresh(){const v=$('#view');try{v.innerHTML=await V[U.role+'_'+view]()}catch(e){if(/sign in/i.test(e.message))return loginPage();v.innerHTML=`<div class="empty">${esc(e.message)}</div>`}}
+const none=t=>`<div class="empty">${t}</div>`;
+const V={
+async student_mentors(){MM=await api('mentors.php');return `<h1>Find a mentor</h1><p class="sub">Browse teachers by subject and apply to one. You’ll see their reply under Applications.</p><input class="in" aria-label="Search mentors" placeholder="Search by name or subject" oninput="const q=this.value.toLowerCase();document.querySelectorAll('[data-t]').forEach(e=>e.hidden=!e.dataset.t.includes(q))" style="margin-bottom:1rem">`+MM.map(m=>{const left=m.capacity-m.accepted;return `<div class="row" data-t="${esc((m.name+' '+(m.subjects||'')).toLowerCase())}"><div class="grow"><h3>${esc(m.name)}</h3><div>${(m.subjects||'').split(',').filter(x=>x.trim()).map(s=>`<span class="chip">${esc(s.trim())}</span>`).join('')}</div><p>${esc(m.bio||'')}</p><p><b>${left>0?left+' of '+m.capacity+' places open':'Full this term, you may be waitlisted'}</b></p></div>${m.my_application?B(m.my_application):`<button class="btn" onclick="applyDlg(${m.id})">Apply</button>`}</div>`}).join('')},
+async student_mine(){const l=await api('applications.php');return `<h1>My applications</h1><p class="sub">Where each application stands.</p>`+(l.length?l.map(a=>`<div class="row"><div class="grow"><h3>${esc(a.mentor_name)}</h3><p>${esc(a.statement)}</p></div>${B(a.status)}</div>`).join(''):none('You haven’t applied yet. Open Find a mentor to start.'))},
+async student_sessions(){const [s,sl]=await Promise.all([api('sessions.php'),api('slots.php')]),up=s.filter(x=>x.status=='Confirmed'),g={};sl.forEach(x=>(g[x.mentor_name]=g[x.mentor_name]||[]).push(x));return `<h1>Sessions</h1><p class="sub">Book a time with a mentor who accepted you. A taken time disappears for everyone else. To change a time, cancel and book a new one.</p><h2>Upcoming</h2>`+(up.length?up.map(x=>`<div class="row"><div class="grow"><h3>${fmt(x.starts_at)}</h3><p>with ${esc(x.mentor_name)}</p></div><div class="acts">${B(x.status)}<button class="btn neg" onclick="run('cancel.php',{session_id:${x.id}},'Session cancelled.')">Cancel</button></div></div>`).join(''):none('No sessions booked.'))+`<h2>Book a session</h2>`+(Object.keys(g).length?Object.entries(g).map(([n,a])=>`<div class="row"><div class="grow"><h3>${esc(n)}</h3>${a.map(x=>`<button class="btn alt slot" onclick="run('book.php',{slot_id:${x.id}},'Session confirmed.')">${fmt(x.starts_at)}</button>`).join('')}</div></div>`).join(''):none('Free times from your mentors appear here once a mentor accepts you.'))},
+async student_history(){const l=(await api('sessions.php')).filter(x=>x.status=='Completed');return `<h1>Session history</h1><p class="sub">Your past sessions. Private mentor notes are never shown to students.</p>`+(l.length?l.map(x=>`<div class="row"><div class="grow"><h3>${fmt(x.starts_at)}</h3><p>with ${esc(x.mentor_name)}</p><p>${esc(x.outcome)}</p></div>${B(x.attendance)}</div>`).join(''):none('Completed sessions appear here.'))},
+async teacher_apps(){const l=await api('applications.php');return `<h1>Applications</h1><p class="sub">Accepting creates the pairing. You can’t accept more students than your limit for the term.</p>`+(l.length?l.map(a=>{const open=a.status=='Pending'||a.status=='Waitlisted';return `<div class="row"><div class="grow"><h3>${esc(a.student_name)}</h3><p>${esc(a.statement)}</p></div><div class="acts">${B(a.status)}${open?`<button class="btn" onclick="run('decide.php',{application_id:${a.id},decision:'Accepted'},'Accepted. The pairing is confirmed.')">Accept</button><button class="btn alt" onclick="run('decide.php',{application_id:${a.id},decision:'Waitlisted'},'Waitlisted.')">Waitlist</button><button class="btn neg" onclick="run('decide.php',{application_id:${a.id},decision:'Declined'},'Declined.')">Decline</button>`:''}</div></div>`}).join(''):none('No applications yet.'))},
+async teacher_slots(){const l=await api('slots.php');return `<h1>Availability</h1><p class="sub">Publish times when students can book you.</p><label for="dt">New time slot</label><div class="acts"><input id="dt" type="datetime-local" class="in" style="max-width:260px"><button class="btn" onclick="run('slot_add.php',{starts_at:val('dt')},'Slot published.')">Publish slot</button></div><h2>Published slots</h2>`+(l.length?l.map(s=>`<div class="row"><div class="grow"><h3>${fmt(s.starts_at)}</h3></div><div class="acts">${s.is_booked?`<span class="b Confirmed">Booked by ${esc(s.booked_by)}</span>`:`<span class="b Pending">Open</span><button class="btn neg" onclick="run('slot_delete.php',{slot_id:${s.id}},'Slot removed.')">Remove</button>`}</div></div>`).join(''):none('Publish a slot so students can book you.'))},
+async teacher_sessions(){const s=await api('sessions.php'),up=s.filter(x=>x.status=='Confirmed'),dn=s.filter(x=>x.status=='Completed');return `<h1>Sessions</h1><p class="sub">Log each session after it happens. Notes are private to you and administrators.</p><h2>To log</h2>`+(up.length?up.map(x=>`<div class="row"><div class="grow"><h3>${esc(x.student_name)}</h3><p>${fmt(x.starts_at)}</p></div><div class="acts"><button class="btn" onclick="logDlg(${x.id})">Log session</button><button class="btn neg" onclick="run('cancel.php',{session_id:${x.id}},'Session cancelled.')">Cancel</button></div></div>`).join(''):none('No sessions waiting to be logged.'))+`<h2>Logged</h2>`+(dn.length?dn.map(x=>`<div class="row"><div class="grow"><h3>${esc(x.student_name)} · ${fmt(x.starts_at)}</h3><p>${esc(x.outcome)}</p><div class="note"><b>Private note:</b> ${esc(x.private_notes||'None')}</div></div>${B(x.attendance)}</div>`).join(''):none('Logged sessions appear here.'))},
+async admin_overview(){const r=await api('reports.php');return `<h1>Programme overview</h1><p class="sub">How the mentorship programme is doing.</p><div class="tiles"><div class="tile"><b>${r.active_mentorships}</b><span>Active mentorships</span></div><div class="tile"><b>${r.sessions_completed}</b><span>Sessions completed</span></div><div class="tile"><b>${r.attendance_rate_pct}%</b><span>Attendance rate</span></div><div class="tile"><b>${r.pending_applications}</b><span>Applications waiting</span></div></div><h2>Mentor workload</h2>`+r.mentors.map(m=>`<div class="row"><div class="grow"><h3>${esc(m.name)}</h3><div class="bar" aria-hidden="true"><i style="width:${Math.min(100,m.mentees/Math.max(1,m.capacity)*100)}%"></i></div></div><span>${m.mentees} of ${m.capacity} mentees · ${m.sessions_completed} sessions done</span></div>`).join('')+`<br><a class="btn alt" style="display:inline-block;text-decoration:none" href="../backend/reports.php?format=csv">Download report (CSV)</a>`},
+async admin_reassign(){const [l,t]=await Promise.all([api('allocations.php'),api('mentors.php')]);return `<h1>Reassign mentors</h1><p class="sub">Move a student to another mentor. This overrides capacity limits, cancels upcoming sessions with the old mentor, and is recorded in the audit log.</p>`+(l.length?l.map(a=>`<div class="row"><div class="grow"><h3>${esc(a.student_name)}</h3><p>Now with ${esc(a.mentor_name)}</p></div><div class="acts"><select class="in" id="n${a.id}" aria-label="New mentor for ${esc(a.student_name)}">${t.filter(m=>m.id!=a.mentor_id).map(m=>`<option value="${m.id}">${esc(m.name)}</option>`).join('')}</select><input class="in" id="r${a.id}" placeholder="Reason" aria-label="Reason"><button class="btn" onclick="run('reassign.php',{allocation_id:${a.id},new_mentor_id:+val('n${a.id}'),reason:val('r${a.id}')},'Mentor reassigned.')">Reassign</button></div></div>`).join(''):none('No active mentorships.'))},
+async admin_audit(){const l=await api('audit_list.php');return `<h1>Audit log</h1><p class="sub">Key actions across the portal. Entries can’t be edited or deleted.</p><div class="audit">`+l.map(e=>`<div class="row"><div><b>${esc(e.action)}</b><p>${esc(e.user_name||'System')} · ${esc(e.created_at)}${e.details?' · '+esc(e.details):''}</p></div></div>`).join('')+`</div>`}};
+V.student_profile=V.teacher_profile=async()=>{const p=await api('profile.php');return `<h1>Profile</h1><p class="sub">${esc(p.name)} · ${esc(p.email)}</p><label for="p1">Subjects</label><input id="p1" class="in" value="${esc(p.subjects||'')}"><label for="p2">Short bio</label><textarea id="p2" class="in" rows="3">${esc(p.bio||'')}</textarea><label for="p3">Availability</label><input id="p3" class="in" value="${esc(p.availability||'')}"><br><br><button class="btn" onclick="run('profile.php',{subjects:val('p1'),bio:val('p2'),availability:val('p3')},'Profile saved.')">Save profile</button>`};
+function applyDlg(id){const m=MM.find(x=>x.id==id);modal(`<h2 style="margin-top:0">Apply to ${esc(m.name)}</h2><label for="st">Why do you want this mentor?</label><textarea id="st" class="in" rows="4" placeholder="Share your goals in a sentence or two"></textarea><div class="acts" style="margin-top:1rem"><button class="btn" onclick="run('apply.php',{mentor_id:${id},statement:val('st')},'Application sent.',()=>{shut();go('mine')})">Send application</button><button class="btn alt" onclick="shut()">Cancel</button></div>`)}
+function logDlg(id){modal(`<h2 style="margin-top:0">Log session</h2><label for="at">Attendance</label><select id="at" class="in"><option>Present</option><option>Late</option><option>Absent</option></select><label for="ou">Outcome</label><textarea id="ou" class="in" rows="3"></textarea><label for="nt">Private note</label><textarea id="nt" class="in" rows="2"></textarea><p class="note">Only you and administrators can read private notes.</p><div class="acts" style="margin-top:1rem"><button class="btn" onclick="run('log_session.php',{session_id:${id},attendance:val('at'),outcome:val('ou'),private_notes:val('nt')},'Session saved.',()=>{shut();refresh()})">Save session</button><button class="btn alt" onclick="shut()">Cancel</button></div>`)}
+(async()=>{try{enter(await api('me.php'))}catch(e){loginPage()}})();
+</script></body></html>

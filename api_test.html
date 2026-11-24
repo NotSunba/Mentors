@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>API test</title>
+<style>body{font:16px system-ui;max-width:680px;margin:2rem auto;padding:0 1rem}
+button,input,select,textarea{font:inherit;padding:.45rem .7rem;margin:.2rem .2rem .2rem 0}
+textarea,input.w{width:100%}pre{background:#eee;padding:1rem;white-space:pre-wrap}h2{margin:1.2rem 0 .3rem;font-size:1rem}</style></head>
+<body>
+<h1>API test</h1>
+<h2>1. Sign in as</h2>
+<button onclick="login('wanjiru@school.test')">Student Wanjiru</button>
+<button onclick="login('brian@school.test')">Student Brian</button>
+<button onclick="login('faith@school.test')">Student Faith</button>
+<button onclick="login('otieno@school.test')">Teacher Otieno</button>
+<button onclick="login('wambui@school.test')">Teacher Wambui</button>
+<button onclick="login('admin@school.test')">Admin</button>
+<h2>2. Pick a request (then edit the box if needed)</h2>
+<b>Mentors and applications</b><br>
+<button onclick="pre('GET','mentors.php','')">List mentors</button>
+<button onclick="pre('POST','apply.php',J({mentor_id:2,statement:'I want help with Physics before KCSE.'}))">Apply to Otieno</button>
+<button onclick="pre('GET','applications.php','')">My applications</button>
+<button onclick="pre('POST','decide.php',J({application_id:1,decision:'Accepted'}))">Decide application</button><br>
+<b>Slots and sessions</b><br>
+<button onclick="pre('POST','slot_add.php',J({starts_at:tmrw(14)}))">Add slot (tomorrow 2pm)</button>
+<button onclick="pre('GET','slots.php','')">List slots</button>
+<button onclick="pre('POST','book.php',J({slot_id:1}))">Book slot 1</button>
+<button onclick="pre('GET','sessions.php','')">My sessions</button>
+<button onclick="pre('POST','cancel.php',J({session_id:1}))">Cancel session 1</button>
+<button onclick="pre('POST','slot_delete.php',J({slot_id:1}))">Delete slot 1</button>
+<b>Sessions, profile and admin</b><br>
+<button onclick="pre('POST','log_session.php',J({session_id:1,attendance:'Present',outcome:'Reviewed past papers.',private_notes:'Needs a quieter study space.'}))">Log session</button>
+<button onclick="pre('GET','profile.php','')">My profile</button>
+<button onclick="pre('POST','profile.php',J({subjects:'Biology, Agriculture',bio:'Interested in agricultural science.',availability:'Weekdays after 2pm'}))">Save profile</button>
+<button onclick="pre('GET','reports.php','')">Reports</button>
+<button onclick="pre('GET','allocations.php','')">Pairings</button>
+<button onclick="pre('POST','reassign.php',J({allocation_id:1,new_mentor_id:3,reason:'Balancing workload'}))">Reassign</button>
+<button onclick="pre('GET','audit_list.php','')">Audit log</button>
+<a href="../backend/reports.php?format=csv">Download CSV</a>
+<h2>3. Send it</h2>
+<select id="m"><option>GET</option><option>POST</option></select>
+<input id="f" class="w" value="mentors.php">
+<textarea id="b" rows="3" placeholder="JSON body (for POST)"></textarea>
+<button onclick="go()"><b>Send</b></button>
+<pre id="out">Reply from the server shows here.</pre>
+<script>
+const J = o => JSON.stringify(o);
+function tmrw(h){ const d=new Date(); d.setDate(d.getDate()+1); d.setHours(h,0,0,0);
+  const p=n=>String(n).padStart(2,'0'); return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'T'+p(d.getHours())+':00'; }
+function pre(m,f,b){ document.getElementById('m').value=m; document.getElementById('f').value=f; document.getElementById('b').value=b; }
+async function call(m,f,b){
+  const res = await fetch('../backend/'+f, m==='POST' ? {method:'POST',headers:{'Content-Type':'application/json'},body:b||'{}'} : {});
+  return res.status+'\n'+JSON.stringify(await res.json(),null,2);
+}
+async function login(email){ out.textContent = await call('POST','login.php',J({email,password:'password123'})); }
+async function go(){ out.textContent = await call(m.value,f.value,b.value); }
+</script></body></html>
