@@ -3,6 +3,7 @@
 require "db.php";
 require "auth.php";
 require "audit.php";
+require "notify.php";
 $me = require_login(["teacher"]);
 
 if ($_SERVER["REQUEST_METHOD"] !== "POST") json_out(["error" => "Use POST."], 405);
@@ -41,6 +42,15 @@ try {
 
   $pdo->prepare("UPDATE applications SET status = ?, decided_at = NOW() WHERE id = ?")->execute([$decision, $appId]);
   audit_log($pdo, $me["id"], "Application $decision", "application_id=$appId");
+  $sn = $pdo->prepare("SELECT name FROM users WHERE id = ?");
+  $sn->execute([$app["student_id"]]);
+  $studentName = $sn->fetchColumn();
+  if ($decision === "Accepted") {   // FR7: tell BOTH people
+    notify($pdo, $app["student_id"], "{$me['name']} accepted your application. You can now book sessions.");
+    notify($pdo, $me["id"], "You accepted $studentName. They can now book sessions with you.");
+  } else {
+    notify($pdo, $app["student_id"], "Your application to {$me['name']} was " . strtolower($decision) . ".");
+  }
   $pdo->commit();
 } catch (Throwable $e) {
   if ($pdo->inTransaction()) $pdo->rollBack();

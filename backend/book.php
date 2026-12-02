@@ -3,6 +3,7 @@
 require "db.php";
 require "auth.php";
 require "audit.php";
+require "notify.php";
 $me = require_login(["student"]);
 
 if ($_SERVER["REQUEST_METHOD"] !== "POST") json_out(["error" => "Use POST."], 405);
@@ -29,6 +30,12 @@ try {
   $sessionId = (int)$pdo->lastInsertId();
   $pdo->prepare("UPDATE time_slots SET is_booked = 1 WHERE id = ?")->execute([$slotId]);
   audit_log($pdo, $me["id"], "Session booked", "slot_id=$slotId");
+  $info = $pdo->prepare("SELECT u.name, s.starts_at FROM time_slots s JOIN users u ON u.id = s.mentor_id WHERE s.id = ?");
+  $info->execute([$slotId]);
+  $i = $info->fetch(PDO::FETCH_ASSOC);
+  $w = when_text($i["starts_at"]);
+  notify($pdo, $me["id"], "Session confirmed with {$i['name']} on $w.");
+  notify($pdo, $slot["mentor_id"], "{$me['name']} booked a session with you on $w.");
   $pdo->commit();
 } catch (PDOException $e) {
   if ($pdo->inTransaction()) $pdo->rollBack();

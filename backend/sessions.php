@@ -6,7 +6,7 @@ $me = require_login(["student", "teacher"]);
 
 if ($me["role"] === "student") {
   // Note: private_notes is NOT selected here, so a student can never receive it.
-  $stmt = $pdo->prepare("SELECT sl.id, sl.status, sl.attendance, sl.outcome, s.starts_at, u.name AS mentor_name
+  $stmt = $pdo->prepare("SELECT sl.id, sl.mentor_id, sl.status, sl.attendance, sl.outcome, s.starts_at, u.name AS mentor_name
                          FROM session_logs sl
                          JOIN time_slots s ON s.id = sl.slot_id
                          JOIN users u ON u.id = sl.mentor_id

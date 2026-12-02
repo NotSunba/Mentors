@@ -4,6 +4,7 @@
 require "db.php";
 require "auth.php";
 require "audit.php";
+require "notify.php";
 $me = require_login(["admin"]);
 
 if ($_SERVER["REQUEST_METHOD"] !== "POST") json_out(["error" => "Use POST."], 405);
@@ -21,9 +22,10 @@ try {
   if (!$old) { $pdo->rollBack(); json_out(["error" => "Pairing not found."], 404); }
   if ((int)$old["mentor_id"] === $newMentor) { $pdo->rollBack(); json_out(["error" => "Choose a different mentor."], 400); }
 
-  $t = $pdo->prepare("SELECT id FROM users WHERE id = ? AND role = 'teacher'");
+  $t = $pdo->prepare("SELECT id, name FROM users WHERE id = ? AND role = 'teacher'");
   $t->execute([$newMentor]);
-  if (!$t->fetch()) { $pdo->rollBack(); json_out(["error" => "Mentor not found."], 404); }
+  $newM = $t->fetch(PDO::FETCH_ASSOC);
+  if (!$newM) { $pdo->rollBack(); json_out(["error" => "Mentor not found."], 404); }
 
   // Upcoming sessions with the old mentor no longer make sense: cancel them and free those times.
   $ss = $pdo->prepare("SELECT id, slot_id FROM session_logs WHERE student_id = ? AND mentor_id = ? AND status = 'Confirmed' FOR UPDATE");
@@ -38,6 +40,11 @@ try {
       ->execute([$old["student_id"], $newMentor, $me["id"]]);   // admin override: no capacity check
   audit_log($pdo, $me["id"], "Mentor reassigned",
             "student_id={$old['student_id']} from mentor {$old['mentor_id']} to mentor $newMentor. Reason: $reason");
+  $nm = $pdo->prepare("SELECT name FROM users WHERE id = ?");
+  $nm->execute([$old["student_id"]]); $studentName = $nm->fetchColumn();
+  notify($pdo, $old["student_id"], "An administrator moved you to {$newM['name']}. Reason: $reason");
+  notify($pdo, $newMentor, "$studentName is now your mentee.");
+  notify($pdo, $old["mentor_id"], "$studentName has been reassigned to another mentor.");
   $pdo->commit();
 } catch (Throwable $e) {
   if ($pdo->inTransaction()) $pdo->rollBack();
