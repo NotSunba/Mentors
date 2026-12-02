@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Login test</title>
+<style>body{font:16px system-ui;max-width:420px;margin:2rem auto;padding:0 1rem}input,button{display:block;width:100%;padding:.6rem;margin:.4rem 0;font:inherit}pre{background:#eee;padding:1rem;white-space:pre-wrap}</style></head>
+<body>
+<h1>Login test</h1>
+<input id="email" placeholder="Email" value="wanjiru@school.test">
+<input id="password" type="password" placeholder="Password" value="password123">
+<button onclick="send('login.php',{email:email.value,password:password.value})">Sign in</button>
+<button onclick="send('me.php')">Who am I?</button>
+<button onclick="send('logout.php',{})">Sign out</button>
+<pre id="out">Reply from the server shows here.</pre>
+<script>
+async function send(file, body) {
+  const res = await fetch('../backend/' + file, body
+    ? { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body) }
+    : {});
+  out.textContent = res.status + '\n' + JSON.stringify(await res.json(), null, 2);
+}
+</script></body></html>
